@@ -312,6 +312,47 @@ html.js .rv.in{opacity:1;transform:none}
 .lb-line{flex:1;height:1px;background:var(--line-2);min-width:40px}
 .lb-s{font-size:12.5px;color:var(--ink-3)}
 
+.loc-img{overflow:hidden;background:var(--sand);margin-bottom:18px}
+.loc-img img{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.loc:hover .loc-img img{transform:scale(1.035)}
+
+/* =========================================================================
+   상품안내 3컷
+   ========================================================================= */
+.prod{margin-top:clamp(36px,4.2vw,58px);padding-top:clamp(30px,3.2vw,42px);border-top:1px solid var(--line)}
+.prod-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:clamp(16px,2vw,24px)}
+.prod-k{font-family:var(--lat);font-size:11px;letter-spacing:.28em;color:var(--sage)}
+.prod-t{font-size:13px;color:var(--ink-3);letter-spacing:-.01em}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,22px)}
+.prod-img{overflow:hidden;background:var(--sand);aspect-ratio:4/3}
+.prod-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.prod figure:hover .prod-img img{transform:scale(1.035)}
+.prod figcaption{padding:15px 0 0}
+.pc-t{font-family:var(--serif);font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.5}
+.pc-d{margin-top:5px;font-size:12.5px;line-height:1.65;color:var(--ink-3);word-break:keep-all}
+
+/* =========================================================================
+   단지 갤러리
+   ========================================================================= */
+.gal-lead{position:relative;overflow:hidden;background:#1C1A16;margin:0}
+.gal-lead img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover}
+.gal-lead figcaption{
+  position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;
+  padding:clamp(20px,3vw,38px) clamp(20px,3vw,40px);color:#fff;
+  background:linear-gradient(to top,rgba(18,16,12,.72) 0%,rgba(18,16,12,.26) 58%,rgba(18,16,12,0) 100%);
+}
+.gl-k{font-family:var(--lat);font-size:10.5px;letter-spacing:.28em;color:rgba(255,255,255,.74)}
+.gl-t{font-family:var(--serif);font-size:clamp(16px,1.8vw,21px);letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,22px);margin-top:clamp(14px,1.8vw,22px)}
+.gal-grid figure{margin:0}
+.gal-img{overflow:hidden;background:var(--sand);aspect-ratio:4/3}
+.gal-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gal-grid figure:hover .gal-img img{transform:scale(1.035)}
+.gal-grid figcaption{padding:14px 0 0}
+.gg-t{display:block;font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.5}
+.gg-d{display:block;margin-top:4px;font-size:12.5px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
+.gal-note{margin-top:clamp(18px,2vw,26px);font-size:12px;color:var(--ink-4);line-height:1.7}
+
 /* =========================================================================
    단지개요
    ========================================================================= */
@@ -506,6 +547,7 @@ footer{background:var(--sand-2);border-top:1px solid var(--line-2);padding:clamp
 .foot-note p{font-size:12px;line-height:1.9;color:#7E7A70;margin-bottom:3px;word-break:keep-all}
 .foot-op{margin-top:14px;font-size:12px;color:var(--ink-2);letter-spacing:.01em}
 .foot-copy{margin-top:20px;font-family:var(--lat);font-size:10.5px;letter-spacing:.16em;color:var(--ink-4)}
+.foot-admin{margin-top:10px;font-size:11px;letter-spacing:.02em;color:rgba(0,0,0,.32)}
 
 /* =========================================================================
    PC 플로팅 관심고객등록
@@ -845,6 +887,30 @@ body.evt-lock{overflow:hidden}
   .mbar small{font-size:9px}
   .evt-title{font-size:20.5px}
   .evt-art{margin-top:10px;padding:9px 10px 10px}
+}
+
+/* =========================================================================
+   갤러리·상품안내 반응형
+   ========================================================================= */
+@media (max-width:900px){
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .prod-grid figure:last-child{grid-column:1 / -1}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .gal-grid figure:last-child{grid-column:1 / -1}
+  .gal-lead img{aspect-ratio:16/10}
+  .loc-img{margin-bottom:16px}
+}
+
+@media (max-width:560px){
+  .prod-grid{grid-template-columns:1fr}
+  .prod-grid figure:last-child{grid-column:auto}
+  .gal-grid{grid-template-columns:1fr}
+  .gal-grid figure:last-child{grid-column:auto}
+  .gal-lead img{aspect-ratio:4/3}
+  .gal-lead figcaption{padding:18px 18px}
+  .gl-t{font-size:16.5px}
+  .pc-t,.gg-t{font-size:16px}
+  .foot-admin{font-size:10.5px}
 }
 
 @media (prefers-reduced-motion:reduce){
