@@ -1,0 +1,36 @@
+User-agent: *
+Allow: /
+
+# 검색엔진 (구글·네이버·다음·빙)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI 검색·생성형 크롤러
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://xn--2y1bq2dtvdr1hptcdzf9xeea142n4tegti9wc.com/sitemap.xml
