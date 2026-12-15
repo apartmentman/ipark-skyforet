@@ -222,7 +222,7 @@
   /* ---------- 8. 폼 검증 · 전송 ---------- */
   var TEL = "1800-6589";
   var MAIL = "realnest@naver.com";
-  var ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(MAIL);
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyAYxWrnKOfKm80mg0H-g2mHyw7LARbAmCsqJEgHjDoFHV6Yhil_04QSLHeY1WFv7UA6g/exec";
 
   var form = $("#registerForm");
   var submitBtn = $("#submitBtn");
@@ -313,11 +313,16 @@
 
       fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json().catch(function () { return {}; });
+        return res.text().then(function (raw) {
+          var data = null;
+          try { data = raw ? JSON.parse(raw) : null; } catch (err) { data = null; }
+          if (!data || (data.success !== true && data.success !== "true")) throw new Error("SUCCESS_FALSE");
+          return data;
+        });
       }).then(function () {
         openModal({
           ok: true,
