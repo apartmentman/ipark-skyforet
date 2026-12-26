@@ -918,3 +918,53 @@ body.evt-lock{overflow:hidden}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
   html.js .rv{opacity:1;transform:none}
 }
+
+/* =========================================================================
+   현장 안내 서브메뉴 · 서브페이지 (자연 노출용)
+   ========================================================================= */
+#hdr .snb{border-top:1px solid var(--line)}
+.snb-in{max-width:var(--wrap);margin:0 auto;padding:0 40px;height:38px;display:flex;align-items:center;justify-content:center}
+.snb a{position:relative;display:inline-flex;align-items:center;height:38px;padding:0 26px;font-size:13.5px;font-weight:500;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap;transition:color .2s}
+.snb a + a::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:11px;background:var(--line-2)}
+.snb a:hover{color:var(--burg)}
+.snb a[aria-current="page"]{color:var(--burg);font-weight:600}
+.gnb a[aria-current="page"]{color:var(--ink)}
+.gnb a[aria-current="page"]::after{transform:scaleX(1)}
+.mnav a[aria-current="page"]{color:var(--burg);font-weight:600}
+.sec{scroll-margin-top:136px}
+
+@media (max-width:900px){
+  .snb-in{padding:0 16px;height:36px}
+  .snb a{flex:1;justify-content:center;padding:0 8px;height:36px;font-size:12.5px}
+  .snb a + a::before{height:10px}
+}
+
+/* 서브페이지 상단 */
+.pg-hero{background:linear-gradient(180deg,#FBFAF7 0%,#F7F5EE 60%,var(--ivory) 100%);border-bottom:1px solid var(--line);padding:clamp(30px,3.6vw,50px) 0 clamp(26px,3vw,40px)}
+.crumb{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-3);letter-spacing:.01em;margin-bottom:18px}
+.crumb a{color:var(--ink-3)}
+.crumb a:hover{color:var(--burg)}
+.crumb span{color:var(--ink-4)}
+.crumb b{color:var(--ink-2);font-weight:500}
+.pg-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.34;letter-spacing:-.025em;color:var(--ink)}
+.pg-lead{margin-top:14px;max-width:640px;font-size:15px;line-height:1.9;color:var(--ink-2);word-break:keep-all}
+
+/* 전용면적 카드 */
+.type-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.type-cards li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;border:1px solid var(--line-2);background:#fff}
+.tc-k{font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+.tc-v{font-family:var(--serif);font-size:32px;line-height:1.15;color:var(--ink);letter-spacing:-.02em}
+.tc-v em{font-family:var(--sans);font-style:normal;font-size:13px;color:var(--ink-2);margin-left:2px}
+.pg-note{margin-top:14px;font-size:12px;line-height:1.7;color:var(--ink-3);word-break:keep-all}
+.pg-note--sp{margin-top:20px}
+.pg-link{color:var(--sage-d);text-decoration:underline;text-underline-offset:3px}
+.pg-link:hover{color:var(--burg)}
+.notice-box--flush{margin-top:0}
+
+@media (max-width:900px){
+  .type-cards{grid-template-columns:repeat(2,1fr)}
+  .type-cards li{min-height:96px}
+  .tc-v{font-size:28px}
+}
+
+.hdr-in--sub .hdr-act{margin-left:auto}
